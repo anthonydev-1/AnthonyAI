@@ -16,17 +16,13 @@ This starter model is a small educational baseline, not a ChatGPT-equivalent sys
 - `training/config.json`: small starter configuration.
 - `data/`: put your permitted plain-text training corpus here.
 
-## Train in a cloud notebook
+## Train in Google Colab
 
-1. Open this repository in a cloud notebook environment with Python and PyTorch.
-2. Clone the repository there.
-3. Add a UTF-8 corpus at `data/train.txt`. Use only data you own or are licensed to use.
-4. Install dependencies with `pip install -r requirements.txt`.
-5. Run `python -m training.train --data data/train.txt`.
-6. Test with `python -m training.evaluate --checkpoint checkpoints/anthony_ai.pt`.
-7. Keep the resulting checkpoint in private model storage or an artifact store; do not commit large weight files to normal Git history.
+Use the included [Google Colab training notebook](notebooks/train_anthony_ai_colab.ipynb). It runs Python and PyTorch in a temporary cloud runtime, so you do not need to install development tools on your laptop. Because this repository is private, download its ZIP from GitHub while signed in, then upload that ZIP when the notebook asks. Upload your own permitted UTF-8 `train.txt` corpus when prompted.
 
-The included config is intentionally small for a first code test. A byte-level tokenizer is simple and multilingual-friendly, but inefficient compared with a learned subword tokenizer. Training a genuinely useful general assistant requires a much larger model, a large carefully curated corpus, instruction tuning, safety evaluation, and substantial compute.
+The notebook installs the project's requirements in the Colab runtime, runs `python training/train.py`, and offers the checkpoint for download. Download the checkpoint before the temporary runtime ends. Free cloud runtimes have changing limits and may disconnect; they are not guaranteed to be available.
+
+The included config is intentionally small for a first code test. The training script can also be run from the repository root with `python training/train.py`; the evaluation script accepts `--checkpoint` and can be run with `python training/evaluate.py --checkpoint checkpoints/anthony_ai.pt`. A byte-level tokenizer is simple and multilingual-friendly, but inefficient compared with a learned subword tokenizer. Training a genuinely useful general assistant requires a much larger model, a large carefully curated corpus, instruction tuning, safety evaluation, and substantial compute.
 
 ## Current status
 
