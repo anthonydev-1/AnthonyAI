@@ -14,15 +14,17 @@ This starter model is a small educational baseline, not a ChatGPT-equivalent sys
 - `training/train.py`: training loop from random initialization.
 - `training/evaluate.py`: checkpoint smoke test.
 - `training/config.json`: small starter configuration.
-- `data/`: put your permitted plain-text training corpus here.
+- `data/`: permitted plain-text training corpus.
 
-## Train in Google Colab
+## Train in Google Colab without downloading files to your laptop
 
-Use the included [Google Colab training notebook](notebooks/train_anthony_ai_colab.ipynb). It runs Python and PyTorch in a temporary cloud runtime, so you do not need to install development tools on your laptop. Because this repository is private, download its ZIP from GitHub while signed in, then upload that ZIP when the notebook asks. Upload your own permitted UTF-8 `train.txt` corpus when prompted.
+Open the [training notebook in Google Colab](https://colab.research.google.com/github/anthonydev-1/AnthonyAI/blob/main/notebooks/train_anthony_ai_colab.ipynb). The notebook clones the project directly from GitHub into Google's temporary cloud runtime. Nothing needs to be downloaded or installed on your laptop.
 
-The notebook installs the project's requirements in the Colab runtime, runs `python training/train.py`, and offers the checkpoint for download. Download the checkpoint before the temporary runtime ends. Free cloud runtimes have changing limits and may disconnect; they are not guaranteed to be available.
+Because this repository is private, add a GitHub personal access token as a Colab Secret named `GITHUB_TOKEN`. Give the token access only to this repository, with **Contents: read and write** permission. Never paste the token into a notebook cell or share it.
 
-The included config is intentionally small for a first code test. The training script can also be run from the repository root with `python training/train.py`; the evaluation script accepts `--checkpoint` and can be run with `python training/evaluate.py --checkpoint checkpoints/anthony_ai.pt`. A byte-level tokenizer is simple and multilingual-friendly, but inefficient compared with a learned subword tokenizer. Training a genuinely useful general assistant requires a much larger model, a large carefully curated corpus, instruction tuning, safety evaluation, and substantial compute.
+Create `data/train.txt` directly in GitHub using **Add file → Create new file**. Use text you own or have permission to use, and do not include private conversations or personal information. The notebook installs dependencies in Colab, trains the model, and saves the checkpoint back into the repository. Free Colab access has usage limits and may disconnect.
+
+A byte-level tokenizer is simple and multilingual-friendly, but inefficient compared with a learned subword tokenizer. Training a genuinely useful general assistant requires a much larger model, a large carefully curated corpus, instruction tuning, safety evaluation, and substantial compute.
 
 ## Current status
 
